@@ -4,6 +4,12 @@ project(JParallaxCorrect LANGUAGES Fortran)
 # BinaryBuilder (クロスコンパイル) で標準の配置先 (bin / lib) を使うために必須
 include(GNUInstallDirs)
 
+# 以下 2 行は .mod ファイルのインストールであるが, BinaryBuild.jl では .so のみあればよいのなくてもよい.
+# 必ず add_library より前に記述
+# Fortranモジュールファイル (.mod) の出力先を整理
+set(CMAKE_Fortran_MODULE_DIRECTORY ${CMAKE_BINARY_DIR}/mod)
+file(MAKE_DIRECTORY ${CMAKE_Fortran_MODULE_DIRECTORY})
+
 # 共有ライブラリとしてビルドすることを明示
 add_library(JParallaxCorrect SHARED
 	src/parallax_core.f90
@@ -23,9 +29,7 @@ set_target_properties(JParallaxCorrect PROPERTIES
     )
 endif()
 
-# 以下 2 行は .mod ファイルのインストールであるが, BinaryBuild.jl では .so のみあればよいのなくてもよい.
-# Fortranモジュールファイル (.mod) の出力先を整理
-set(CMAKE_Fortran_MODULE_DIRECTORY ${CMAKE_BINARY_DIR}/mod)
+# 以下 1 行も .mod ファイルのインストールであるが, BinaryBuild.jl では .so のみあればよいのなくてもよい.
 # 2. インストール時にディレクトリごと include/ へコピー)
 install(DIRECTORY ${CMAKE_Fortran_MODULE_DIRECTORY}/
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
