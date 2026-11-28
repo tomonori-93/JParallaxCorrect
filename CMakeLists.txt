@@ -29,6 +29,7 @@ set(CMAKE_Fortran_MODULE_DIRECTORY ${CMAKE_BINARY_DIR}/mod)
 # 2. インストール時にディレクトリごと include/ へコピー)
 install(DIRECTORY ${CMAKE_Fortran_MODULE_DIRECTORY}/
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)
 #target_include_directories(JParallaxCorrect PUBLIC
 #    $<BUILD_INTERFACE:${CMAKE_Fortran_MODULE_DIRECTORY}>
 #    $<INSTALL_INTERFACE:include>
